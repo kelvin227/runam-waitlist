@@ -1,69 +1,79 @@
 import Image from "next/image";
+import WaitlistForm from "./waitlist-form";
+
+const steps = [
+  { title: "Tasks near you.", points: ["Food, printing, shopping and delivery", "Search or filter by category", "Fresh errands from your own campus"] },
+  { title: "Skip the walk. Post the task.", points: ["Describe the errand in seconds", "Set a runner fee and item budget", "Students nearby can pick it up"] },
+  { title: "Run errands, earn money.", points: ["Pick tasks that fit your day", "See the fee before you accept", "RunAm keeps a small 10% commission"] },
+  { title: "Follow it to done.", points: ["Accepted, in progress, completed", "Runners share a completion update", "Owners confirm when it is done"] },
+];
+
+const tasks = [
+  { icon: "🍱", title: "Get jollof rice from the cafeteria", place: "Main Cafeteria", fee: "₦500" },
+  { icon: "📄", title: "Print 20 pages of lecture notes", place: "Library Print Shop", fee: "₦400" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <header className="wrap brand">
+        <Image src="/runam-app-icon.png" alt="" width={40} height={40} className="icon" />
+        <strong>RunAm</strong>
+        <span className="pill">COMING SOON</span>
+      </header>
+
+      <section className="wrap hero">
+        <div>
+          <p className="pains">Late for class? Starving? 🍱 Long print queue? 📄</p>
+          <h1>Your campus, made easier.</h1>
+          <p className="lede">
+            Students helping students. Post an errand or earn by running one. Starting at the University of Lagos.
           </p>
+          <WaitlistForm />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="phone" aria-label="Preview of the RunAm home screen">
+          <div className="screen">
+            <div className="notch" />
+            <b className="app-name">RunAm</b>
+            <h3>Need a hand today?</h3>
+            <small>📍 Your campus</small>
+            <div className="search">🔍 Find food runs, printing, deliveries…</div>
+            <div className="chips"><span className="on">All</span><span>Food</span><span>Printing</span><span>Delivery</span></div>
+            <b>Tasks near you</b>
+            {tasks.map((t) => (
+              <article key={t.title}>
+                <span>{t.icon}</span>
+                <div><b>{t.title}</b><small>📍 {t.place}</small></div>
+                <strong>{t.fee}</strong>
+              </article>
+            ))}
+            <div className="fab">+ Post a task</div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="wrap steps">
+        {steps.map((s) => (
+          <div key={s.title}>
+            <h2>{s.title}</h2>
+            <ul>{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          </div>
+        ))}
+      </section>
+
+      <section className="wrap story">
+        <div>
+          <h2>See RunAm in action.</h2>
+          <p className="lede">Be first in line when we launch.</p>
+          <a className="cta" href="#join">Join the waitlist</a>
+        </div>
+        <video controls playsInline preload="metadata" poster="/runam-video-poster.jpg">
+          <source src="/runam-story.mp4" type="video/mp4" />
+        </video>
+      </section>
+
+      <footer className="wrap">© 2026 RunAm. Get it done, or earn by helping.</footer>
+    </main>
   );
 }
